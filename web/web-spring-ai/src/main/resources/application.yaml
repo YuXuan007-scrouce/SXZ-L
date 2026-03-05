@@ -1,0 +1,39 @@
+server:
+  port: 8018
+  servlet:
+    encoding:
+      enabled: true         # # ?????????UTF8????
+      force: true
+      charset: UTF-8
+
+# SpringAIAlbaba ??
+spring:
+  application:
+    name: ChatApplication
+#  main:
+#    web-application-type:
+#  autoconfigure:
+#    exclude:
+#      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeImageAutoConfiguration
+#      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeVideoAutoConfiguration
+
+  ai:
+    dashscope:
+      api-key: ${API-KEY}
+      chat:
+        options:
+          model: qwen3-max     # 调用qwen3-max大模型，deepseek模型也可以
+    vectorstore:
+      redis:
+        initialize-schema: true
+        index-name: SXZ-index
+        prefix: SXZ
+  data:
+    redis:
+      port: 16379
+      host: localhost
+      database: 0
+      connect-timeout: 3
+      timeout: 2
+
+
